@@ -801,8 +801,8 @@ $('#fit').onclick=()=>{Z.s=1;Z.x=Z.y=0;applyZ()};
  fsb.onclick=()=>{if(on()){try{const r=efs.call(document);if(r&&r.catch)r.catch(()=>{})}catch(_){}}else go()};
  document.addEventListener('fullscreenchange',paint);document.addEventListener('webkitfullscreenchange',paint);
  fsb.hidden=false;paint();
- // Abierta desde el icono de inicio pero con barra: al primer toque, pantalla completa
- if(/[?&]app=1/.test(location.search)){let done=false;const once=()=>{if(done||on())return;done=true;go()};
+ // En tabletas y móviles, o abierta desde el icono: al primer toque, pantalla completa
+ if(/[?&]app=1/.test(location.search)||mm('(pointer: coarse)')){let done=false;const once=()=>{if(done||on())return;done=true;go()};
   document.addEventListener('pointerup',once,true);document.addEventListener('touchend',once,true)}
 })();
 const fit=()=>{const r=stage.getBoundingClientRect(),L=Math.max(120,Math.floor(Math.min(r.width,r.height))-6);paper.style.width=paper.style.height=L+'px';Z.s=1;Z.x=Z.y=0;applyZ()};

@@ -1,6 +1,6 @@
 // Guarda la app para que funcione sin internet.
 // Primero intenta la red (así llegan las novedades) y, si no hay, usa la copia guardada.
-var CACHE = 'dibujos-v2';
+var CACHE = 'dibujos-v3';
 var FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
@@ -34,7 +34,8 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  e.respondWith(fetch(req).then(function (res) {
+  // sin caché del navegador, para que las novedades lleguen enseguida
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {
     if (res.ok) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
