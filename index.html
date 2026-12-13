@@ -73,7 +73,7 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
 .sz[aria-pressed=true]{border-color:var(--ink);background:var(--on)}
 .sz svg{width:32px;height:32px}
 #pal{grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:8px 9px;gap:8px 9px}
-.sw{height:0;padding:0 0 100%;border-radius:50%;border:3px solid rgba(58,31,77,.18);position:relative;display:block}
+.sw{height:0;padding:0 0 calc(100% - 6px);border-radius:50%;border:3px solid rgba(58,31,77,.18);position:relative;display:block}
 .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
 .rb{background:#ff5fae;background:conic-gradient(#ff3b3b,#ffd60a,#22b35a,#3fb4ff,#8a4dff,#ff5fae,#ff3b3b);overflow:hidden;cursor:pointer}
 .rb input{position:absolute;left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;border:0;padding:0;cursor:pointer}
@@ -117,6 +117,27 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
  #tools{overflow:visible}
  #brand{display:none}
 }
+#fs{position:absolute;top:10px;left:10px;width:50px;height:50px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;padding:0;z-index:2;box-shadow:0 3px 0 rgba(58,31,77,.14)}
+#fs svg{width:28px;height:28px}
+@media (min-width:981px) and (orientation:landscape) and (max-height:810px){
+ #tools{padding:10px}
+ #tools>*+*{margin-top:7px}
+ #tools h2{display:none}
+ .tb{min-height:54px;font-size:12px;border-radius:16px}
+ .tb svg{width:30px;height:30px}
+ .sz{height:40px}
+ .sz svg{width:28px;height:28px}
+ #pal{grid-template-columns:repeat(6,minmax(0,1fr));grid-gap:6px 7px;gap:6px 7px}
+ #act .tb{min-height:50px}
+ #act .tb svg{width:26px;height:26px}
+}
+@media (min-width:981px) and (orientation:landscape) and (max-height:650px){
+ .tb{min-height:46px}
+ .tb svg{width:26px;height:26px}
+ .sz{height:36px}
+ #pal{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #act .tb{min-height:44px}
+}
 @media (prefers-reduced-motion:no-preference){.tb,.sz,.sw,.pg{transition:transform .12s}.tb:active,.sz:active,.sw:active,.pg:active{transform:scale(.94)}}
 </style>
 </head>
@@ -130,6 +151,7 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
  <main id="stage">
   <div id="paper"><canvas id="paint"></canvas><canvas id="tmp"></canvas><canvas id="lines"></canvas></div>
   <button id="fit" type="button">Ver entero</button>
+  <button id="fs" type="button" aria-label="Pantalla completa" hidden></button>
  </main>
  <aside id="tools" aria-label="Pinturas">
   <div class="grid" id="tl"></div>
@@ -750,7 +772,7 @@ if(!OLD){
  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 }else{
  // Safari antiguo (iOS 12): toques y ratón clásicos
- const each=(e,fn)=>{for(let i=0;i<e.changedTouches.length;i++)fn(e.changedTouches[i])},onFit=e=>e.target.closest&&e.target.closest('#fit');
+ const each=(e,fn)=>{for(let i=0;i<e.changedTouches.length;i++)fn(e.changedTouches[i])},onFit=e=>e.target.closest&&e.target.closest('#fit,#fs');
  stage.addEventListener('touchstart',e=>{if(onFit(e))return;e.preventDefault();each(e,t=>pDown('t'+t.identifier,t.clientX,t.clientY,'touch',1))},{passive:false});
  stage.addEventListener('touchmove',e=>{e.preventDefault();each(e,t=>pMove('t'+t.identifier,t.clientX,t.clientY,'touch',[[t.clientX,t.clientY,1]]))},{passive:false});
  stage.addEventListener('touchend',e=>{if(onFit(e))return;e.preventDefault();each(e,t=>pUp('t'+t.identifier,false))},{passive:false});
@@ -763,6 +785,26 @@ if(!OLD){
 ['gesturestart','gesturechange','contextmenu'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.target.closest&&e.target.closest('#stage'))e.preventDefault()},{passive:false});
 $('#fit').onclick=()=>{Z.s=1;Z.x=Z.y=0;applyZ()};
+
+/* ---------- pantalla completa (quita la barra del navegador) ---------- */
+(()=>{const de=document.documentElement,fsb=$('#fs'),
+ rfs=de.requestFullscreen||de.webkitRequestFullscreen,
+ efs=document.exitFullscreen||document.webkitExitFullscreen,
+ on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),
+ mm=q=>window.matchMedia&&matchMedia(q).matches,
+ app=mm('(display-mode: fullscreen)')||mm('(display-mode: standalone)')||navigator.standalone;
+ if(!rfs||app)return;
+ const ICON_IN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+  ICON_OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+ const paint=()=>{fsb.innerHTML=on()?ICON_OUT:ICON_IN;fsb.setAttribute('aria-label',on()?'Salir de pantalla completa':'Pantalla completa')};
+ const go=()=>{try{const r=rfs.call(de);if(r&&r.catch)r.catch(()=>{})}catch(_){}};
+ fsb.onclick=()=>{if(on()){try{const r=efs.call(document);if(r&&r.catch)r.catch(()=>{})}catch(_){}}else go()};
+ document.addEventListener('fullscreenchange',paint);document.addEventListener('webkitfullscreenchange',paint);
+ fsb.hidden=false;paint();
+ // Abierta desde el icono de inicio pero con barra: al primer toque, pantalla completa
+ if(/[?&]app=1/.test(location.search)){let done=false;const once=()=>{if(done||on())return;done=true;go()};
+  document.addEventListener('pointerup',once,true);document.addEventListener('touchend',once,true)}
+})();
 const fit=()=>{const r=stage.getBoundingClientRect(),L=Math.max(120,Math.floor(Math.min(r.width,r.height))-6);paper.style.width=paper.style.height=L+'px';Z.s=1;Z.x=Z.y=0;applyZ()};
 if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(stage)}else{window.addEventListener('resize',fit);window.addEventListener('orientationchange',()=>setTimeout(fit,350));setTimeout(fit,0)}
 
