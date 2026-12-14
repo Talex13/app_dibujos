@@ -25,12 +25,18 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.3 Fredoka,"Avenir Next","Trebuchet MS",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,label:focus-within{outline:4px solid var(--ink);outline-offset:2px}
-#app{height:100%;display:grid;grid-template-columns:132px minmax(0,1fr) 292px;grid-template-areas:"rail stage tools";grid-gap:12px;gap:12px;padding:12px}
-#rail{grid-area:rail;background:var(--panel);border-radius:26px;display:flex;flex-direction:column;overflow:hidden}
-#brand{padding:14px 8px 6px;text-align:center;font-weight:600;font-size:21px;line-height:1.05;flex:none}
-#brand svg{width:46px;height:46px;display:block;margin:0 auto 4px}
-#brand small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:2px}
-#pages{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 10px 12px;display:flex;flex-direction:column;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 292px;grid-template-areas:"stage tools";grid-gap:12px;gap:12px;padding:12px}
+#rail{display:flex;flex-direction:row;align-items:flex-end;flex:none;min-width:0}
+#rail #pages{flex:1;min-width:0}
+#tools>#rail{margin-top:auto;padding-top:4px}
+#pages{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:4px 2px 6px;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+#pages .grp+.grp{margin:0 0 0 14px}
+#pages .gl{flex-direction:row}
+#pages .gl .pg+.pg{margin:0 0 0 8px}
+#pages .grp h3{text-align:left;font-size:13px;margin:0 0 4px 4px}
+#pages .pg{width:76px;padding:4px;border-radius:16px}
+#pages .pg img{border-radius:11px}
+#pages .pg span{display:none}
 .pg{border:3px solid transparent;background:var(--soft);border-radius:18px;padding:5px 5px 3px;display:flex;flex-direction:column;align-items:center;flex:none}
 .pg img{width:100%;height:auto;background:#fff;border-radius:13px;display:block;pointer-events:none}
 .pg span{font-size:13px;font-weight:500;white-space:nowrap}
@@ -40,7 +46,8 @@ button:focus-visible,label:focus-within{outline:4px solid var(--ink);outline-off
 .gl .pg+.pg{margin-top:10px}
 .grp h3{font-size:14px;font-weight:600;margin:6px 0 8px;text-align:center;white-space:nowrap}
 .gl{display:flex;flex-direction:column}
-#all{flex:none;border:0;background:var(--ink);color:var(--panel);border-radius:16px;margin:0 10px 6px;min-height:44px;font-weight:500;font-size:15px}
+#all{flex:none;order:-1;border:0;background:var(--ink);color:var(--panel);border-radius:16px;width:70px;height:76px;margin:0 6px 6px 0;padding:4px;font-weight:500;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#all svg{width:28px;height:28px;margin-bottom:3px}
 #gal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(42,20,48,.55);z-index:8;padding:16px;display:grid}
 #galb{background:var(--panel);border-radius:28px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
 #galh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
@@ -77,7 +84,7 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
 .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
 .rb{background:#ff5fae;background:conic-gradient(#ff3b3b,#ffd60a,#22b35a,#3fb4ff,#8a4dff,#ff5fae,#ff3b3b);overflow:hidden;cursor:pointer}
 .rb input{position:absolute;left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;border:0;padding:0;cursor:pointer}
-#tools>#act{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:auto}
+#tools>#act{grid-template-columns:repeat(4,minmax(0,1fr))}
 #act .tb{min-height:62px;background:var(--soft)}
 #act .tb svg{width:30px;height:30px}
 #act .tb:disabled{opacity:.35}
@@ -92,34 +99,23 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
 #box button{border:0;border-radius:24px;padding:12px 26px;font-size:18px;font-weight:500;background:var(--soft);min-height:48px}
 #box button.main{background:var(--ink);color:var(--panel)}
 @media (orientation:portrait),(max-width:980px){
- #app{grid-template-columns:minmax(0,1fr) 292px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"rail rail" "stage tools"}
- #rail{flex-direction:row;align-items:center}
- #brand{padding:8px 4px 8px 16px;font-size:19px;text-align:left}
- #brand svg{display:none}
- #pages{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 10px}
- .grp+.grp{margin:0 0 0 14px}
- #pages .gl .pg+.pg{margin:0 0 0 10px}
- #pages .gl{flex-direction:row}
- #pages .grp h3{text-align:left;margin:0 0 4px 4px}
- #all{margin:0 0 0 10px;padding:0 14px}
- .pg{width:90px}
+ #app{grid-template-columns:minmax(0,1fr) 292px}
 }
 @media (orientation:portrait) and (min-width:661px){
  #app{grid-template-columns:minmax(0,1fr) 262px}
- #act{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tools>#act{grid-template-columns:repeat(2,minmax(0,1fr))}
  #act .tb{min-height:52px;flex-direction:row}
  #act .tb svg{margin-right:6px}
 }
 @media (max-width:660px){
  body{overflow:auto}
- #app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"rail" "stage" "tools"}
+ #app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"stage" "tools"}
  #stage{height:min(100vw - 24px,560px)}
  #tools{overflow:visible}
- #brand{display:none}
 }
 #fs{position:absolute;top:10px;left:10px;width:50px;height:50px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;padding:0;z-index:2;box-shadow:0 3px 0 rgba(58,31,77,.14)}
 #fs svg{width:28px;height:28px}
-@media (min-width:981px) and (orientation:landscape) and (max-height:810px){
+@media (orientation:landscape) and (max-height:900px){
  #tools{padding:10px}
  #tools>*+*{margin-top:7px}
  #tools h2{display:none}
@@ -131,7 +127,7 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
  #act .tb{min-height:50px}
  #act .tb svg{width:26px;height:26px}
 }
-@media (min-width:981px) and (orientation:landscape) and (max-height:650px){
+@media (orientation:landscape) and (max-height:720px){
  .tb{min-height:46px}
  .tb svg{width:26px;height:26px}
  .sz{height:36px}
@@ -143,11 +139,6 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
 </head>
 <body>
 <div id="app">
- <nav id="rail" aria-label="Dibujos">
-  <div id="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 14 25 2l4 13z" fill="#ffd60a" stroke="#3a1f4d" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="28" r="15" fill="#fff" stroke="#3a1f4d" stroke-width="2.4"/><circle cx="11" cy="20" r="7" fill="#ff5fae" stroke="#3a1f4d" stroke-width="2.4"/><circle cx="10" cy="31" r="6" fill="#8a4dff" stroke="#3a1f4d" stroke-width="2.4"/><circle cx="19" cy="31" r="2.6" fill="#3a1f4d"/><circle cx="31" cy="31" r="2.6" fill="#3a1f4d"/><path d="M22 36q2 2 4 0" fill="none" stroke="#3a1f4d" stroke-width="2" stroke-linecap="round"/></svg>Unicornios<small>para colorear</small></div>
-  <button id="all" type="button">Ver todos</button>
-  <div id="pages"></div>
- </nav>
  <main id="stage">
   <div id="paper"><canvas id="paint"></canvas><canvas id="tmp"></canvas><canvas id="lines"></canvas></div>
   <button id="fit" type="button">Ver entero</button>
@@ -160,6 +151,10 @@ h2{font-size:14px;font-weight:500;margin:2px 0 -4px 6px;opacity:.8}
   <div class="grid" id="stp" hidden></div>
   <h2>Colores</h2>
   <div class="grid" id="pal"></div>
+  <nav id="rail" aria-label="Dibujos">
+   <div id="pages"></div>
+   <button id="all" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Todos</button>
+  </nav>
   <div class="grid" id="act"></div>
  </aside>
 </div>
@@ -854,7 +849,7 @@ function ui(){document.documentElement.style.setProperty('--c',tool==='rainbow'?
  document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===stamp));
  document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color));
  document.querySelectorAll('.pg').forEach(b=>b.setAttribute('aria-pressed',!!cur&&b.dataset.id===cur.id));
- const sel=cur&&$(`#pages .pg[data-id="${cur.id}"]`);if(sel&&!ui.done){ui.done=1;sel.scrollIntoView({block:'nearest',inline:'nearest'})}
+ const sel=cur&&$(`#pages .pg[data-id="${cur.id}"]`);if(sel&&ui.shown!==cur.id){ui.shown=cur.id;const pg=$('#pages'),a=sel.getBoundingClientRect(),q=pg.getBoundingClientRect();if(a.left<q.left||a.right>q.right)pg.scrollLeft+=a.left-q.left-(q.width-a.width)/2}
  $('#clip').setAttribute('aria-pressed',clip&&!noWalls);$('[data-t=fill]').hidden=noWalls;$('#clip').hidden=noWalls;$('#stp').hidden=tool!=='stamp';$('#szh').textContent=tool==='stamp'?'Tamaño y sello':'Tamaño';
  $('#a-undo').disabled=!undo.length;$('#a-redo').disabled=!redo.length}
 function remember(){try{localStorage.setItem('uni-set',JSON.stringify({id:cur&&cur.id,tool,color,size,clip,stamp}))}catch(e){}}
