@@ -209,7 +209,7 @@ const closedEyes=(x1,x2,y)=>[x1,x2].map(x=>L(`M${x-28} ${y}Q${x} ${y+28} ${x+28}
 // ===== kawaii de frente (cabeza centrada en 400,365) =====
 const BACKR=[[565,255,58],[605,335,58],[612,420,55]],BANGR=[[336,224,40],[392,204,44],[448,212,42],[498,240,38]],mxp=a=>a.map(([x,y,r])=>[800-x,y,r]);
 const EYE={
- open:(x,s)=>E(x,380,30,38,K)+C(x-10,363,11,W)+C(x+11,395,5,W)+L(s<0?`M${x-28} 354l-15-10M${x-29} 370l-18-3`:`M${x+28} 354l15-10M${x+29} 370l18-3`),
+ open:(x,s)=>eyeS(x,380,1.2,E(x,380,30,38,K)+C(x-10,363,11,W)+C(x+11,395,5,W)+L(s<0?`M${x-28} 354l-15-10M${x-29} 370l-18-3`:`M${x+28} 354l15-10M${x+29} 370l18-3`)),
  happy:x=>L(`M${x-30} 392Q${x} 346 ${x+30} 392`),
  sleep:x=>L(`M${x-30} 374Q${x} 406 ${x+30} 374`)+L(`M${x-24} 391l-8 10M${x} 397v13M${x+24} 391l8 10`),
  love:x=>heart(x,386,30),
@@ -226,12 +226,12 @@ function kHead(o={}){const m=o.mane||'right',e=o.eyes||'open',back=m==='left'?mx
   P('M532 282C562 222 572 178 554 146C508 160 468 192 452 236Z')+P('M518 250C534 220 540 194 534 174C508 186 486 206 476 228Z')+
   E(400,365,178,150)+horn('M372 184Q386 100 400 38Q414 100 428 184Z',400,184,400,38)+
   bang.map(p=>C(...p)).join('')+(o.acc==='crown'?ACC.crown:'')+acc+
-  EYE[le](328,-1)+EYE[re](472,1)+E(282,436,30,17)+E(518,436,30,17)+MOUTH[o.mouth||'smile']}
+  (STY==='peli'?L('M250 400Q252 330 290 290'):'')+EYE[le](328,-1)+EYE[re](472,1)+E(282,436,30,17)+E(518,436,30,17)+MOUTH[o.mouth||'smile']}
 const kBodyR=()=>P('M545 620C620 560 705 600 692 662C742 692 722 764 652 752C618 744 590 706 560 692Z')+L('M584 638C640 640 668 690 656 750')+
  E(400,610,160,125)+E(275,690,72,52)+E(525,690,72,52)+heart(268,690,17)+star(532,688,22)+
  rect(338,600,56,150,26)+rect(406,600,56,150,26)+L('M338 716H394M406 716H462')+C(560,500,52)+C(536,562,44);
 const kBody=(o={})=>o.mane==='left'?MIR(kBodyR()):kBodyR();
-const kawaii=(o={})=>kBody(o)+kHead(o);
+const kawaii=(o={})=>STY==='cari'?'<g transform="translate(400 760) scale(.75) translate(-400 -760)">'+kBody(o)+'</g><g transform="translate(400 430) scale(1.15) translate(-400 -365)">'+kHead(o)+'</g>':kBody(o)+kHead(o);
 
 // ===== cara sencilla (para peques), centrada en 400,410 =====
 const bFace=(o={})=>[
@@ -240,7 +240,7 @@ const bFace=(o={})=>[
  C(312,206,58),C(242,254,60),C(202,344,58),C(196,440,55),C(216,530,50),
  E(270,486,26,15),E(530,486,26,15),
  o.snout===false?L('M362 520Q400 548 438 520'):E(400,548,135,90)+E(352,548,15,22,K)+E(448,548,15,22,K)+L('M362 598Q400 620 438 598'),
- o.eyes==='happy'?L('M290 420Q318 384 346 420M454 420Q482 384 510 420'):C(318,410,30,K)+C(308,398,10,W)+C(482,410,30,K)+C(472,398,10,W)].join('');
+ o.eyes==='happy'?L('M290 420Q318 384 346 420M454 420Q482 384 510 420'):eyeS(318,410,1.1,C(318,410,30,K)+C(308,398,10,W))+eyeS(482,410,1.1,C(482,410,30,K)+C(472,398,10,W))].join('');
 
 // ===== unicornio de lado (cuento) =====
 const WING=P('M400 445C410 360 340 270 250 240C255 280 268 300 290 315C268 325 266 350 280 370C262 382 262 405 278 422C270 436 276 452 292 457Z')+L('M392 420C362 382 325 340 290 315M386 438C352 414 316 392 280 370');
@@ -254,7 +254,7 @@ const sideUni=(o={})=>[
  E(545,300,106,96),E(636,348,68,55),
  o.horn===false?'':horn('M554 218Q598 150 642 78Q628 160 602 228Z',578,223,642,78,60),
  C(508,216,40),C(470,262,42),C(452,320,42),C(447,380,40),C(452,436,36),C(566,206,26),
- o.eyes==='happy'?L('M558 300Q574 278 590 300')+L('M590 288l12-6'):E(574,292,15,21,K)+C(569,284,6,W)+L('M588 279l11-8M591 292l13-2'),
+ o.eyes==='happy'?L('M558 300Q574 278 590 300')+L('M590 288l12-6'):eyeS(574,292,.7,E(574,292,15,21,K)+C(569,284,6,W)+L('M588 279l11-8M591 292l13-2')),
  E(604,338,16,10),E(672,338,7,10,K),L('M640 382Q664 394 690 376')].join('');
 const SU=(tx,ty,s,w,o={})=>G(tx,ty,s,w,sideUni(o),{flip:o.flip,ox:440,oy:400});
 
@@ -293,8 +293,19 @@ const ORI=(()=>{const p={a:[600,60],b:[562,252],c:[512,238],d:[420,130],e:[392,2
   P('M548 352L592 340L582 362Z',K)+L('M662 470l12 6')+L('M630 510q20 4 40-4')})();
 
 // ===== animales: piezas comunes =====
+// ===== ojos según el estilo de dibujante activo =====
+let STY='';
+const EYES={
+ peli:(x,y,r)=>(r*=1.3,E(x,f(y+2*r),f(27*r),f(33*r))+C(x,f(y+8*r),f(18*r))+C(x,f(y+8*r),f(9.5*r),K)+C(f(x-7*r),f(y+1*r),f(5.5*r),W)+C(f(x+7*r),f(y+15*r),f(2.6*r),W)+L(`M${f(x-27*r)} ${f(y-40*r)}Q${x} ${f(y-58*r)} ${f(x+27*r)} ${f(y-42*r)}`)),
+ cari:(x,y,r)=>{const d=x<400?1:-1;return C(x,y,f(31*r))+C(f(x+d*13*r),f(y+10*r),f(9*r),K)+P(`M${f(x-31*r)} ${y}A${f(31*r)} ${f(31*r)} 0 0 1 ${f(x+31*r)} ${y}Z`)},
+ comic:(x,y,r)=>{const d=x<400?1:-1;return E(x,y,f(21*r),f(33*r))+E(f(x+d*6*r),f(y+10*r),f(10*r),f(17*r),K)+C(f(x+d*3*r),f(y+2*r),f(3.5*r),W)},
+ anime:(x,y,r)=>E(x,y,f(12*r),f(17*r),K)+C(f(x-4*r),f(y-6*r),f(4.5*r),W),
+ pop:(x,y,r)=>P(`M${f(x-32*r)} ${y}Q${x} ${f(y-36*r)} ${f(x+32*r)} ${y}Q${x} ${f(y+30*r)} ${f(x-32*r)} ${y}Z`)+C(x,y,f(14*r))+C(x,y,f(7*r),K)+C(f(x-4*r),f(y-4*r),f(3*r),W)+L(`M${f(x-22*r)} ${f(y-18*r)}l${f(-8*r)} ${f(-14*r)}M${x} ${f(y-27*r)}v${f(-15*r)}M${f(x+22*r)} ${f(y-18*r)}l${f(8*r)} ${f(-14*r)}`),
+ abs:(x,y,r)=>x<400?C(x,y,f(26*r))+C(x,y,f(10*r),K):P(`M${f(x-28*r)} ${f(y+20*r)}L${x} ${f(y-28*r)}L${f(x+28*r)} ${f(y+20*r)}Z`)+C(x,f(y+5*r),f(8*r),K)
+};
+const eyeS=(x,y,r,def)=>STY&&EYES[STY]?EYES[STY](x,y,r):def;
 const rotE=(x,y,rx,ry,a,at='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${x} ${y})" ${at}/>`;
-const eyeP=(x,y,k='open',r=1)=>k==='happy'?L(`M${f(x-24*r)} ${f(y+8*r)}Q${x} ${f(y-28*r)} ${f(x+24*r)} ${f(y+8*r)}`):k==='sleep'?L(`M${f(x-24*r)} ${f(y-4*r)}Q${x} ${f(y+22*r)} ${f(x+24*r)} ${f(y-4*r)}`):E(x,y,f(22*r),f(28*r),K)+C(x-7*r,y-11*r,8*r,W)+C(x+8*r,y+11*r,3.5*r,W);
+const eyeP=(x,y,k='open',r=1)=>k==='happy'?L(`M${f(x-24*r)} ${f(y+8*r)}Q${x} ${f(y-28*r)} ${f(x+24*r)} ${f(y+8*r)}`):k==='sleep'?L(`M${f(x-24*r)} ${f(y-4*r)}Q${x} ${f(y+22*r)} ${f(x+24*r)} ${f(y-4*r)}`):eyeS(x,y,r,E(x,y,f(22*r),f(28*r),K)+C(x-7*r,y-11*r,8*r,W)+C(x+8*r,y+11*r,3.5*r,W));
 const eyes2=(y,k='open',dx=68,r=1)=>eyeP(400-dx,y,k,r)+eyeP(400+dx,y,k,r);
 const blush=(y,dx=118,cx=400)=>E(cx-dx,y,26,15)+E(cx+dx,y,26,15);
 const catMouth=y=>L(`M378 ${y}q11 14 22 0q11 14 22 0`);
@@ -311,9 +322,9 @@ const bubbles=pts=>pts.map(([x,y,r])=>C(x,y,r)).join('');
 const BATWING=P('M290 540C210 500 150 430 140 330C175 350 200 345 215 325C222 365 245 378 268 372C268 405 282 430 305 440Z')+L('M296 520C245 470 205 420 170 350M302 490C268 452 248 412 236 365');
 const SPADE=(x,y)=>P(`M${x} ${y-45}C${x+20} ${y-20} ${x+35} ${y} ${x+20} ${y+20}C${x+10} ${y+10} ${x+5} ${y+8} ${x} ${y+20}C${x-5} ${y+8} ${x-10} ${y+10} ${x-20} ${y+20}C${x-35} ${y} ${x-20} ${y-20} ${x} ${y-45}Z`);
 // animal sentado de frente (cabeza 400,340 · cuerpo 400,610)
-function critter(o){return [o.back||'',E(400,610,150,125),o.belly===false?'':E(400,632,90,82),o.bodyDeco||'',o.hold||'',
- rotE(298,604,34,58,22),rotE(502,604,34,58,-22),E(320,722,60,32),E(480,722,60,32),o.toes===false?'':toes(320,752)+toes(480,752),
- o.ears||'',o.head||E(400,340,175,150),o.headDeco||'',o.face||'',o.front||''].join('')}
+function critter(o){const ca=STY==='cari',pe=STY==='peli';return [ca?'<g transform="translate(400 760) scale(.72) translate(-400 -760)">':'',o.back||'',ca?'':o.backHead||'',E(400,610,150,125),o.belly===false?'':E(400,632,90,82),o.bodyDeco||'',pe?L('M282 590Q290 540 330 512'):'',o.hold||'',
+ rotE(298,604,34,58,22),rotE(502,604,34,58,-22),E(320,722,60,32),E(480,722,60,32),o.toes===false?'':toes(320,752)+toes(480,752),o.front&&ca?o.front:'',
+ ca?'</g><g transform="translate(400 395) scale(1.2) translate(-400 -340)">':'',ca?o.backHead||'':'',o.ears||'',o.head||E(400,340,175,150),o.headDeco||'',pe?L('M262 322Q268 262 318 226'):'',o.face||'',ca?'</g>':o.front||''].join('')}
 const stripesIn=(clip,ys,len,th,x0=200)=>clipG(clip,both(ys.map(y=>P(`M${x0} ${y-th}Q${x0+len*.6} ${y-th*.5} ${x0+len} ${y}Q${x0+len*.6} ${y+th*.5} ${x0} ${y+th}Z`)).join('')).replace(/fill="none"/,''));
 const HEADC='<ellipse cx="400" cy="340" rx="175" ry="150"/>',BODYC='<ellipse cx="400" cy="610" rx="150" ry="125"/>';
 // dragón: cabeza
@@ -331,7 +342,7 @@ const ZOO=[
  face:eyes2(330)+blush(412,122)+E(400,420,78,52)+P('M378 398Q400 388 422 398Q414 418 400 422Q386 418 378 398Z')+L('M400 422V434M400 434q-16 16-32 4M400 434q16 16 32 4')+C(358,428,3.5,K)+C(348,414,3.5,K)+C(442,428,3.5,K)+C(452,414,3.5,K)})].join('')},
 {id:'z-elefante',g:'Zoo',n:'Elefante',w:7,svg:()=>{const tr='M360 365C356 460 350 520 326 556C306 586 334 618 362 596C388 576 404 530 420 490C434 450 440 420 440 365C440 335 360 335 360 365Z';
  return [spark(90,90,28),star(710,90,30),heart(90,560,22),star(720,560,20),critter({
- back:both(P('M262 270C130 170 40 330 110 450C160 535 250 500 285 430Z')+P('M250 300C168 246 108 345 152 418C182 468 236 452 258 414Z'))+L('M545 690C600 705 625 685 632 655')+P('M630 662C622 640 630 620 648 612C654 632 650 652 630 662Z'),
+ backHead:both(P('M262 270C130 170 40 330 110 450C160 535 250 500 285 430Z')+P('M250 300C168 246 108 345 152 418C182 468 236 452 258 414Z')),back:L('M545 690C600 705 625 685 632 655')+P('M630 662C622 640 630 620 648 612C654 632 650 652 630 662Z'),
  head:E(400,330,170,150),toes:false,front:L('M296 748q8-12 16 0M320 752q8-12 16 0M456 748q8-12 16 0M480 752q8-12 16 0'),
  face:eyes2(312,'open',72)+blush(382,128)+P(tr)+clipG(`<path d="${tr}"/>`,L('M330 450H450M320 500H450M300 545H440'))})].join('')}},
 {id:'z-jirafa',g:'Zoo',n:'Jirafa',w:6,svg:()=>{const nk='M345 610C345 470 350 360 362 290L438 290C450 360 455 470 455 610Z';
@@ -611,6 +622,66 @@ const D=[
 ...ZOO,...MYTH,...DRAG,
 ];
 
+// ===== estilos de dibujante: unicornios y animales dibujados de otra manera =====
+const byId=id=>D.find(d=>d.id===id);
+const withSty=(st,fn)=>{const o=STY;STY=st;try{return fn()}finally{STY=o}};
+const place=(id,st,tx,ty,s,w)=>{const d=byId(id);return G(tx,ty,s,w||d.w,withSty(st,()=>d.svg()))};
+const ANIM=['z-leon','z-elefante','z-jirafa','z-panda','z-mono','z-pinguino','z-cebra','z-tigre','z-koala','z-flamenco','m-pegaso','m-fenix','m-sirena','m-grifo','m-kraken','m-nessie','g-bebe'];
+const HAB={'m-sirena':'sea','m-kraken':'sea','m-nessie':'sea','m-pegaso':'sky','m-fenix':'sky','c-noche':'sky','g-vuela':'sky'};
+const TXT=(x,y,t,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="${f(sz)}" stroke-width="4">${t}</text>`;
+const FRAME=(m,w)=>`<rect x="${m}" y="${m}" width="${800-2*m}" height="${800-2*m}" rx="6" fill="none" stroke-width="${w}"/>`;
+const CLIP=(shape,inner)=>{const id='c'+(++cid);return `<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})">${inner}</g>`};
+const BOX=(x0,y0,x1,y1)=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/>`;
+// Cómic: viñeta, líneas de acción y bocadillo
+const WORDS=['¡HOLA!','¡WOW!','¡GRRR!','¡ZAS!','¡BUM!','¡YUPI!','¡OH!','¡ÑAM!','¡JI, JI!','¡POW!','¡HURRA!','¡GUAU!'];
+const SAYS={'kawaii':'¡HOLA!','k-globos':'¡YUPI!','cuento':'¡WOW!','c-noche':'¡ZAS!','bebe':'¡OH!','k-corona':'¡HURRA!','z-leon':'¡GRRR!','z-elefante':'¡TUUU!','z-jirafa':'¡HOLA!','z-panda':'¡ÑAM!','z-mono':'¡UH, UH!','z-pinguino':'¡BRRR!','z-cebra':'¡ZAS!','z-tigre':'¡RRRR!','z-koala':'¡ZZZ!','z-flamenco':'¡OLÉ!','m-pegaso':'¡A VOLAR!','m-fenix':'¡FUEGO!','m-sirena':'¡CHAP!','m-grifo':'¡KRAA!','m-kraken':'¡BLUB!','m-nessie':'¡CUCÚ!','g-bebe':'¡PUF!'};
+const comic=(id,i)=>{let sp='';for(let k=0;k<28;k++){const a=k*Math.PI*2/28;sp+=`M${f(400+320*Math.cos(a))} ${f(450+320*Math.sin(a))}L${f(400+700*Math.cos(a))} ${f(450+700*Math.sin(a))}`}
+ const w=SAYS[id]||WORDS[i%WORDS.length],l=i%2===0,bx=l?230:570,sz=Math.min(62,330/(w.length*.74));
+ return [clipG(BOX(24,24,776,776),`<path d="${sp}"/>`),CLIP(BOX(24,24,776,776),place(id,'comic',400,440,.74,8)),
+  P(`M${bx+(l?30:-30)} 160L${bx+(l?120:-120)} 250L${bx+(l?95:-95)} 150Z`),E(bx,108,185,72),TXT(bx,130,w,sz),FRAME(24,12)].join('')};
+// Pop art: fondos de rayos, lunares, rayas o círculos
+const popBG=(k,x0,y0,x1,y1)=>{const cx=(x0+x1)/2,cy=(y0+y1)/2,R=Math.hypot(x1-x0,y1-y0),b=BOX(x0,y0,x1,y1);let d='';
+ if(k===0){for(let j=0;j<24;j+=2){const a=j*Math.PI/12,c=(j+1)*Math.PI/12;d+=`M${cx} ${cy}L${f(cx+R*Math.cos(a))} ${f(cy+R*Math.sin(a))}L${f(cx+R*Math.cos(c))} ${f(cy+R*Math.sin(c))}Z`}return clipG(b,`<path d="${d}"/>`)}
+ if(k===1)return clipG(b,dots(x0+18,y0+18,x1+40,y1+40,(x1-x0)/7,(x1-x0)/26));
+ if(k===2)return clipG(b,diag(x0,y0,x1,y1,(x1-x0)/8));
+ if(k===3)return clipG(b,zig(x0-20,y0+20,x1+20,y1,(x1-x0)/7,(x1-x0)/14));
+ let c='';for(let r=(x1-x0)/9;r<R;r+=(x1-x0)/9)c+=C(cx,cy,f(r));return clipG(b,c)};
+const POPHEADS={POP1:[{},{eyes:'happy',mane:'left'},{mouth:'open',acc:'bow'},{eyes:'wink',mane:'both'}],POP2:[{acc:'crown'},{eyes:'star',mane:'left'},{eyes:'love',mouth:'open'},{acc:'flowers',mane:'both'}]};
+const pop=(id,i)=>{if(POPHEADS[id]){const Q=[[30,30,400,400],[400,30,770,400],[30,400,400,770],[400,400,770,770]];
+  return Q.map((q,j)=>popBG((j+(id==='POP2'?2:0))%5,...q)+G((q[0]+q[2])/2-23,(q[1]+q[3])/2+46,.52,7,withSty('pop',()=>kHead(POPHEADS[id][j])))).join('')+L('M400 30V770M30 400H770')+FRAME(30,12)}
+ return [popBG(i%5,30,30,770,770),CLIP(BOX(30,30,770,770),place(id,'pop',400,392,.86,8)),FRAME(30,12)].join('')};
+// Peli 3D: ojos grandes con brillos, sombra en el suelo y tira de película
+const film=()=>{let h='';for(let y=24;y<790;y+=64)h+=rect(34,y,34,30,6)+rect(732,y,34,30,6);return BOX(16,-10,86,810)+BOX(714,-10,784,810)+h};
+const peli=id=>[E(400,770,250,24),place(id,'peli',400,420,.8,7),film()].join('');
+// Caricatura: cabeza grande, cuerpo pequeño, ojos saltones y marco ovalado
+const cari=id=>[E(400,404,378,388),E(400,404,352,362),CLIP('<ellipse cx="400" cy="404" rx="352" ry="362"/>',place(id,'cari',400,392,.84,7))].join('');
+// Abstracto: líneas y círculos que parten todo el dibujo en trozos
+const absLines=seed=>{const r=rng(seed*7919+101),pt=k=>{const t=40+r()*720;return k===0?[t,0]:k===1?[800,t]:k===2?[t,800]:[0,t]};let d='',c='';
+ for(let j=0;j<5;j++){const k1=Math.floor(r()*4),k2=(k1+1+Math.floor(r()*3))%4,a=pt(k1),b=pt(k2);d+=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`}
+ for(let j=0;j<3;j++){const a=r()*Math.PI*2,q=230+r()*120;c+=C(f(400+q*Math.cos(a)),f(400+q*Math.sin(a)),f(60+r()*90))}
+ return clipG(BOX(14,14,786,786),`<path d="${d}"/>${c}`)};
+const abs=(id,i)=>[place(id,'abs',400,382,.94,7),absLines(i+1),FRAME(14,8)].join('');
+// Anime: paisaje con nubes grandes, colinas, árboles y hierba
+const tuft=(x,n)=>{let d='';for(let k=0;k<n;k++){const bx=x+k*15,h=60+(k*37%5)*14;d+=`M${bx} 805Q${bx+4} ${805-h*.6} ${bx+(k%2?16:-10)} ${805-h}`}return `<path d="${d}" fill="none"/>`};
+const tower=(x,y,w,h)=>{const n=9,pt=i=>{const a=Math.PI-Math.PI*i/n,k=1-.25*Math.sin(a);return [x+w/2*Math.cos(a)*k,y-h*Math.sin(a)]};let d=`M${f(pt(0)[0])} ${y}`;
+ for(let i=1;i<=n;i++){const a=pt(i-1),b=pt(i),r=Math.hypot(b[0]-a[0],b[1]-a[1])*.62;d+=`A${f(r)} ${f(r)} 0 0 1 ${f(b[0])} ${f(b[1])}`}
+ return P(d+'Z')+L(`M${f(x-w*.22)} ${f(y-h*.42)}a${f(w*.13)} ${f(w*.13)} 0 0 1 ${f(w*.22)} ${f(-h*.06)}M${f(x+w*.02)} ${f(y-h*.72)}a${f(w*.1)} ${f(w*.1)} 0 0 1 ${f(w*.18)} ${f(h*.04)}M${f(x-w*.3)} ${f(y-h*.14)}a${f(w*.11)} ${f(w*.11)} 0 0 1 ${f(w*.2)} 0`)};
+const wind=(x,y)=>L(`M${x} ${y}C${x+60} ${y-30} ${x+120} ${y+20} ${x+170} ${y-12}C${x+190} ${y-24} ${x+186} ${y-44} ${x+168} ${y-42}`)+L(`M${x+30} ${y+30}C${x+80} ${y+12} ${x+130} ${y+40} ${x+190} ${y+22}`);
+const animeBG=h=>h==='sea'?[tower(200,516,300,360),cloud(620,170,80),wind(360,100),L('M0 520H800'),P('M540 521C560 478 700 474 730 521Z'),tree(630,445,.4,6),
+  L('M80 600q30-14 60 0M380 640q30-14 60 0M640 590q30-14 60 0M200 700q30-14 60 0M560 720q30-14 60 0')].join('')
+ :h==='sky'?[tower(170,400,240,300),wind(380,80),cloud(640,250,90),cloud(400,560,70),cloud(110,560,60),cloud(710,580,70),L('M520 110q14-14 28 0q14-14 28 0M610 80q10-10 20 0q10-10 20 0')].join('')
+ :[tower(200,540,300,400),cloud(640,150,70),wind(360,80),L('M520 270q12-12 24 0q12-12 24 0M580 240q9-9 18 0q9-9 18 0'),P('M0 560C150 490 300 510 430 550C570 500 700 505 800 535V800H0Z'),tree(700,430,.7,6),tree(95,470,.5,6)].join('');
+const animeFG=h=>h==='sea'?L('M0 780q50-26 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0'):h==='sky'?cloud(120,805,150)+cloud(660,810,170):tuft(-6,9)+tuft(676,9)+flower(170,770,16)+flower(630,782,14);
+const anime=id=>{const h=HAB[id]||'land';return [animeBG(h),place(id,'anime',400,h==='sky'?420:457,.72,6),animeFG(h)].join('')};
+const STYLES=[
+ {k:'comic',g:'Cómic',pre:'sc-',w:8,fn:comic,uni:['kawaii','k-globos','cuento','c-noche','bebe','k-corona']},
+ {k:'pop',g:'Pop art',pre:'sp-',w:8,fn:pop,uni:['POP1','POP2','k-quiero','cuento','b-arcoiris','c-mama']},
+ {k:'peli',g:'Peli 3D',pre:'sx-',w:7,fn:peli,uni:['kawaii','k-corona','c-mama','c-noche','bebe','k-globos']},
+ {k:'cari',g:'Caricatura',pre:'sk-',w:7,fn:cari,uni:['kawaii','k-globos','k-corona','k-quiero','cuento','bebe']},
+ {k:'abs',g:'Abstracto',pre:'sa-',w:6,fn:abs,uni:['kawaii','cuento','bebe','c-castillo','k-corona','c-noche']},
+ {k:'anime',g:'Anime',pre:'sg-',w:6,fn:anime,uni:['cuento','c-noche','c-mama','c-setas','kawaii','k-globos']}];
+STYLES.forEach(st=>[...st.uni,...ANIM].forEach((id,i)=>{const b=byId(id);D.push({id:st.pre+id,g:st.g,n:b?b.n:id==='POP1'?'Cuatro caras':'Retratos',w:st.w,svg:()=>st.fn(id,i)})}));
+
 const svgOf=(d,px)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="${px}" height="${px}"><g fill="#fff" stroke="#000" stroke-width="${d.w}" stroke-linejoin="round" stroke-linecap="round">${d.pixel?pixelSvg(d.pixel,d.deco):d.svg()}</g></svg>`;
 const svgURL=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
 
@@ -834,7 +905,7 @@ async function open(id){if(busy)return;busy=true;strokeCancel();await save();
 const btn=(cls,attrs,inner)=>`<button type="button" class="${cls}" ${attrs}>${inner}</button>`;
 const GROUPS=[...new Set(D.map(d=>d.g))],TH={};
 D.forEach(d=>{let th=null;try{th=localStorage.getItem('uni-th-'+d.id)}catch(e){}TH[d.id]=th||svgURL(svgOf(d,240))});
-const groupsHTML=()=>GROUPS.map(g=>`<section class="grp"><h3>${g}</h3><div class="gl">${D.filter(d=>d.g===g).map(d=>btn('pg',`data-id="${d.id}" aria-pressed="false"`,`<img alt="" src="${TH[d.id]}"><span>${d.n}</span>`)).join('')}</div></section>`).join('');
+const groupsHTML=()=>GROUPS.map(g=>`<section class="grp"><h3>${g}</h3><div class="gl">${D.filter(d=>d.g===g).map(d=>btn('pg',`data-id="${d.id}" aria-pressed="false"`,`<img alt="" loading="lazy" decoding="async" src="${TH[d.id]}"><span>${d.n}</span>`)).join('')}</div></section>`).join('');
 $('#pages').innerHTML=groupsHTML();$('#galg').innerHTML=groupsHTML();
 $('#cnt').textContent=D.length;
 $('#tl').innerHTML=TOOLS.map(([id,n])=>btn('tb',`data-t="${id}" aria-pressed="false"`,IC[id]+`<span>${n}</span>`)).join('')+btn('tb',`id="clip" aria-pressed="true" title="Pinta solo dentro de la zona que tocas"`,IC.clip+'<span>Sin salirme</span>');
