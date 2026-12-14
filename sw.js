@@ -1,6 +1,6 @@
 // Guarda la app para que funcione sin internet.
 // Primero intenta la red (así llegan las novedades) y, si no hay, usa la copia guardada.
-var CACHE = 'dibujos-v8';
+var CACHE = 'dibujos-v9';
 var FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
